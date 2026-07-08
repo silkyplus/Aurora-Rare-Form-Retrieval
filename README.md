@@ -30,7 +30,7 @@
 | **标题** | Retrieving rare aurora forms from all-sky images via synthetic-to-real progressive learning |
 | **作者** | **Chaoqiang ZHAI**, Qian WANG* |
 | **机构** | 西安邮电大学 通信与信息工程学院 |
-| **期刊** | *Advances in Polar Science* (March 2026, Vol.37 No.1: 70-80) |
+| **期刊** | *Advances in Polar Science* (March 2026, Vol.37 No.1: 70-80) — Scopus 收录 |
 | **DOI** | [10.12429/j.advps.2025.0042](https://doi.org/10.12429/j.advps.2025.0042) |
 | **收录日期** | 2025-11-04 投稿; 2026-02-22 接收; 2026-03-30 在线发表 |
 | **相关专利** | 审查中 |
@@ -196,4 +196,4 @@ aurora-rare-form-retrieval/
 
 ---
 
-> 📌 **简历备注**: 本项目已发表于 *Advances in Polar Science* (SCI 期刊) + 一项发明专利（审查中），受国家自然科学基金及省部级项目资助。提出合成到真实渐进式学习框架，创新性地将 CycleGAN 跨域变换与 YOLOv9 检测相结合，实现稀有极光形态 >92% 的高精度检索。
+> 📌 **简历备注**: 本项目已发表于 *Advances in Polar Science* (Scopus 收录期刊, Vol.37 No.1, 2026) + 一项发明专利（审查中），受国家自然科学基金 (No.41874173) 及省部级项目资助。提出合成到真实渐进式学习框架，融合 CycleGAN 跨域变换与 YOLOv9 检测，实现稀有极光形态的高精度检索。
