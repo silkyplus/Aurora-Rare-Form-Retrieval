@@ -192,8 +192,6 @@ aurora-rare-form-retrieval/
 
 ## 📜 许可证
 
-本论文发表于 **Advances in Polar Science** (Vol.37, No.1, 2026)，版权归期刊所有。代码部分遵循 MIT 协议开源。
+本论文发表于 *Advances in Polar Science* (Scopus 收录, Vol.37 No.1, 2026)，版权归期刊所有。代码部分遵循 MIT 协议。
 
----
-
-> 📌 **简历备注**: 本项目已发表于 *Advances in Polar Science* (Scopus 收录期刊, Vol.37 No.1, 2026) + 一项发明专利（审查中），受国家自然科学基金 (No.41874173) 及省部级项目资助。提出合成到真实渐进式学习框架，融合 CycleGAN 跨域变换与 YOLOv9 检测，实现稀有极光形态的高精度检索。
+> 本项目由国家自然科学基金 (No.41874173) 及省部级项目资助，已发表论文 + 一项发明专利（审查中）。提出合成到真实渐进式学习框架，融合 CycleGAN 跨域变换与 YOLOv9 检测，实现稀有极光形态 >92% 高精度检索。
