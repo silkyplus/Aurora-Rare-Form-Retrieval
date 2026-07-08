@@ -2,10 +2,10 @@
 
 <div align="center">
 
-[![Paper](https://img.shields.io/badge/📄-Paper_DOI-10.12429/j.advps.2025.0042-blue)](https://doi.org/10.12429/j.advps.2025.0042)
-[![Journal](https://img.shields.io/badge/Journal-Advances_in_Polar_Science-green)](https://aps.chinare.org.cn/)
-[![Published](https://img.shields.io/badge/Published-March_2026-orange)]()
-[![License](https://img.shields.io/badge/License-MIT-lightgrey)]()
+[![Paper](https://img.shields.io/badge/Paper-Adv.Polar_Sci._37(1)_70--80-blue)](https://doi.org/10.12429/j.advps.2025.0042)
+[![DOI](https://img.shields.io/badge/DOI-10.12429%2Fj.advps.2025.0042-orange)](https://doi.org/10.12429/j.advps.2025.0042)
+[![Published](https://img.shields.io/badge/Published-2026--03--30-brightgreen)]()
+[![Funding](https://img.shields.io/badge/Funding-NSFC_%26_Provincial-red)]()
 
 **从全天空图像中检索稀有极光形态 —— 合成到真实的渐进式学习框架**
 
