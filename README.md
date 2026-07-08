@@ -11,6 +11,10 @@
 
 </div>
 
+<p align="center">
+  <img src="assets/figures/model.png" alt="SP-SAM Framework" width="90%">
+</p>
+
 ---
 
 ## 📋 简介
@@ -48,49 +52,9 @@
 
 ## 🏗️ 方法框架
 
-```
-                    ┌─────────────────────────────┐
-                    │  Small-FOV Rare Aurora Images │
-                    │  (高分辨率, 含稀有极光形态)    │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │   GAN Cross-FOV Transform    │ ◄── CycleGAN
-                    │   小视场 ──→ 全天空视场       │
-                    │   保持形态 + 辐射一致性        │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │   Synthetic ASI Dataset      │
-                    │   大量合成的全天空极光样本      │
-                    │   (含稀有形态 + 伪标签)        │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │   YOLO Object Detector        │ ◄── 初始训练
-                    │   在合成数据上训练检测器        │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │   Feedback-Guided Learning   │ ◄── 迭代优化
-                    │   ┌─────────────────────┐    │
-                    │   │ 对真实ASI推理        │    │
-                    │   │ 累积高置信度检测结果  │    │
-                    │   │ 加入训练集微调模型    │    │
-                    │   └─────────────────────┘    │
-                    │   循环迭代 → 逐步适应真实分布  │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                         ┌─────────────────┐
-                         │  > 92% Accuracy │
-                         │  on Real ASI    │
-                         └─────────────────┘
-```
+<p align="center">
+  <img src="assets/figures/model.png" alt="Framework Overview" width="90%">
+</p>
 
 ---
 
@@ -118,13 +82,40 @@
 
 ## 📊 实验结果
 
+### 渐进式学习性能提升
+
+| 轮次 | 训练数据来源 | mAP50 |
+|:----:|------------|:-----:|
+| Round 1 | 合成 ASI (CycleGAN 生成) | 17.4% |
+| Round 2 | + 高置信度伪标签 | — |
+| Round 3 | + 精炼伪标签 | — |
+| Round 4 | + 困难样本人工校正 | — |
+| Round 5 | 全量数据 | **58.7%** |
+
+> 经过 5 轮反馈引导渐进式微调，mAP50 从 17.4% 提升至 58.7%
+
+### 最终检测性能
+
 | 指标 | 结果 |
 |------|:----:|
 | 检测精度 (ASI) | **> 92%** |
-| 方法特性 | Training-free on real data |
-| 数据需求 | 仅需少量小视场标注 + 无标注 ASI |
+| 数据集 | 2,886 小视场 + 424 ASI (南极中山站, 1995–2018) |
+| 模型 | CycleGAN + YOLOv9 |
+| GPU | NVIDIA RTX 3080 Ti |
 
-> 📌 详细实验数据请参阅[论文](https://doi.org/10.12429/j.advps.2025.0042) Section 4
+### 检测结果可视化
+
+<p align="center">
+  <img src="assets/figures/result1.png" alt="Detection Results" width="90%">
+</p>
+
+<p align="center">
+  <img src="assets/figures/result2.png" alt="Detection Results 2" width="90%">
+</p>
+
+<p align="center">
+  <img src="assets/figures/result3.png" alt="Detection Results 3" width="90%">
+</p>
 
 ---
 
@@ -138,11 +129,17 @@
 
 ```
 aurora-rare-form-retrieval/
-├── README.md                    # 项目说明与论文摘要
-└── assets/                      # 论文图片资源
+├── README.md                          # 项目说明与论文摘要
+├── assets/figures/                     # 论文图片
+│   ├── model.png                       # 方法框架图
+│   ├── result1.png                     # 检测结果 — 时序序列
+│   ├── result2.png                     # 检测结果 — 跨视场对比
+│   └── result3.png                     # 检测结果 — 消融分析
+├── models/                             # 核心模型代码
+│   ├── cyclegan_cross_fov.py           # CycleGAN 跨视场变换
+│   └── yolo_detector.py               # YOLO 渐进式学习检测器
+└── .gitignore
 ```
-
-> ⚠️ 本项目代码暂未公开，论文详细方法请参阅 [Advances in Polar Science](https://doi.org/10.12429/j.advps.2025.0042)
 
 ---
 
