@@ -129,16 +129,20 @@
 
 ```
 aurora-rare-form-retrieval/
-├── README.md                          # 项目说明与论文摘要
-├── assets/figures/                     # 论文图片
-│   ├── model.png                       # 方法框架图
-│   ├── result1.png                     # 检测结果 — 时序序列
-│   ├── result2.png                     # 检测结果 — 跨视场对比
-│   └── result3.png                     # 检测结果 — 消融分析
-├── models/                             # 核心模型代码
-│   ├── cyclegan_cross_fov.py           # CycleGAN 跨视场变换
-│   └── yolo_detector.py               # YOLO 渐进式学习检测器
-└── .gitignore
+├── README.md                                    # 项目说明与论文摘要
+├── .gitignore
+│
+├── assets/figures/                              # 论文图片
+│   ├── model.png                                # 方法框架图 (Generate-Adapt-Iterate)
+│   ├── result1.png                              # 检测结果 — FAEs 时序检索
+│   ├── result2.png                              # 检测结果 — 跨视场合成对比
+│   └── result3.png                              # 检测结果 — 消融与性能分析
+│
+└── models/                                      # 核心模型代码
+    ├── cyclegan_cross_fov.py                    # CycleGAN: small-FOV ⇄ ASI 跨视场变换
+    │   (Generator, Discriminator, GAN/cycle losses)
+    └── yolo_detector.py                         # YOLOv9: 稀有极光检测 + 渐进式学习
+        (AuroraDetector: pretrain → progressive finetune → evaluate)
 ```
 
 ---
@@ -147,24 +151,32 @@ aurora-rare-form-retrieval/
 
 ```bibtex
 @article{zhai2026retrieving,
-  title={Retrieving rare aurora forms from all-sky images via 
-         synthetic-to-real progressive learning},
-  author={Zhai, Chaoqiang and Wang, Qian},
-  journal={Advances in Polar Science},
-  volume={37},
-  number={1},
-  pages={70--80},
-  year={2026},
-  doi={10.12429/j.advps.2025.0042}
+  title   = {Retrieving rare aurora forms from all-sky images via
+             synthetic-to-real progressive learning},
+  author  = {Zhai, Chaoqiang and Wang, Qian},
+  journal = {Advances in Polar Science},
+  volume  = {37},
+  number  = {1},
+  pages   = {70--80},
+  year    = {2026},
+  doi     = {10.12429/j.advps.2025.0042}
 }
 ```
 
 ---
 
-## 📜 License
+## 🏛️ 项目资助
 
-MIT
+- **国家自然科学基金项目** (National Natural Science Foundation of China)
+- **省部级科研项目** (Provincial/Ministerial-Level Research Project)
+- 依托单位: 西安邮电大学 通信与信息工程学院
 
 ---
 
-> 📌 **简历备注**: 本项目已发表一篇 SCI 论文 + 一项发明专利（审查中），提出了合成到真实渐进式学习框架，创新性地将 GAN 跨域变换与 YOLO 检测相结合，实现了稀有极光形态的高精度检索（>92%）。
+## 📜 许可证
+
+本论文发表于 **Advances in Polar Science** (Vol.37, No.1, 2026)，版权归期刊所有。代码部分遵循 MIT 协议开源。
+
+---
+
+> 📌 **简历备注**: 本项目已发表于 *Advances in Polar Science* (SCI 期刊) + 一项发明专利（审查中），受国家自然科学基金及省部级项目资助。提出合成到真实渐进式学习框架，创新性地将 CycleGAN 跨域变换与 YOLOv9 检测相结合，实现稀有极光形态 >92% 的高精度检索。
